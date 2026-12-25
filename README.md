@@ -215,12 +215,21 @@ sha256sum preregistration/PREREG.md preregistration/PREREG_ADDENDUM_H5.md
 
 ## Citation
 
-The paper is under review; citation details will be added on publication.
+If you use this code, please cite the accompanying article, published open access (CC BY 4.0) in MethodsX:
+
+S. Vaish, A. S. Gautam, V. Tiwari, A validated implementation of fragmentation-aware HOTA for quantifying
+detection-gap fragmentation in multi-object tracking, MethodsX (2026) 104336,
+https://doi.org/10.1016/j.mex.2026.104336
 
 ```bibtex
-@misc{fahota2026,
-  title = {A faithful and validated implementation of fragmentation-aware HOTA that counts detection-gap fragmentation},
-  year  = {2026}
+@article{vaish2026fahota,
+  title   = {A Validated Implementation of Fragmentation-Aware {HOTA} for Quantifying Detection-Gap Fragmentation in Multi-Object Tracking},
+  author  = {Vaish, Swastik and Gautam, Arpit Singh and Tiwari, Varun},
+  journal = {MethodsX},
+  pages   = {104336},
+  year    = {2026},
+  doi     = {10.1016/j.mex.2026.104336},
+  url     = {https://doi.org/10.1016/j.mex.2026.104336}
 }
 ```
 

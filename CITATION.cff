@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "The paper is under review; citation details will be added on publication."
+message: "If you use this software, please cite the article in preferred-citation."
 title: "A faithful and validated implementation of fragmentation-aware HOTA that counts detection-gap fragmentation"
 version: 1.0.0
 date-released: 2026-09-29
@@ -7,4 +7,37 @@ license: GPL-3.0
 repository-code: "https://github.com/Swa-s-tik/Faithful-validated-implementation-of-fragmentation-aware-HOTA-counting-detection-gap-fragmentation"
 type: software
 authors:
-  - name: "Swa-s-tik"
+  - family-names: Vaish
+    given-names: Swastik
+    affiliation: "School of Computer Science and Engineering, Manipal University Jaipur"
+  - family-names: Gautam
+    given-names: Arpit Singh
+    affiliation: "School of Computer Science and Engineering, Manipal University Jaipur"
+  - family-names: Tiwari
+    given-names: Varun
+    affiliation: "School of Computer Science and Engineering, Manipal University Jaipur"
+    orcid: "https://orcid.org/0000-0002-4855-3144"
+preferred-citation:
+  type: article
+  title: "A Validated Implementation of Fragmentation-Aware HOTA for Quantifying Detection-Gap Fragmentation in Multi-Object Tracking"
+  authors:
+    - family-names: Vaish
+      given-names: Swastik
+      affiliation: "School of Computer Science and Engineering, Manipal University Jaipur"
+    - family-names: Gautam
+      given-names: Arpit Singh
+      affiliation: "School of Computer Science and Engineering, Manipal University Jaipur"
+    - family-names: Tiwari
+      given-names: Varun
+      affiliation: "School of Computer Science and Engineering, Manipal University Jaipur"
+      orcid: "https://orcid.org/0000-0002-4855-3144"
+  journal: MethodsX
+  issn: "2215-0161"
+  publisher:
+    name: Elsevier
+  year: 2026
+  month: 12
+  start: 104336
+  doi: "10.1016/j.mex.2026.104336"
+  url: "https://doi.org/10.1016/j.mex.2026.104336"
+  license: CC-BY-4.0
