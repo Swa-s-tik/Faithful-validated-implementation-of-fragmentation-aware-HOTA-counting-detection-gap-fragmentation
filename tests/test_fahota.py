@@ -1,10 +1,11 @@
-"""Correctness checks for src/fahota.py. Run: .venv/bin/python -m pytest -q tests/  (or as a script).
+"""Correctness checks for src/fahota.py. Run: .venv/bin/python tests/test_fahota.py  (pytest, not in
+requirements.lock, also collects this file; tests/test_interpolation.py needs the datasets).
 
 1. HOTA Fig. 5 oracle (printed values and closed forms) and the detection-gap / spurious-association cases.
 2. A literal per-TP reference built from the paper's set definitions (TPA, FNA, FPA, "no FNAs or FPAs between
    them") agrees with the vectorised FAHOTA on every alpha, on random sequences with random similarities.
 3. FragA_PT21 / FA-HOTA_PT21 equal PoseTrack21's own hota.py (verbatim, src/third_party/posetrack21/hota.py) on every alpha.
-4. `_matches` reproduces HOTA's own Hungarian calls exactly.
+4. `_matches` reproduces HOTA's own Hungarian calls exactly (frame, ids and similarity of every match).
 5. Properties: FragA_floor <= FragA <= FragA_PT21 <= AssA; FA-HOTA <= FA-HOTA_PT21frag <= FA-HOTA_PT21 <= HOTA; perfect tracker = 1;
    invariance to id relabelling and to time reversal.
 """
@@ -169,16 +170,16 @@ def test_matches_equal_hota(n=100):
         finally:
             hota_mod.linear_sum_assignment = lsa
         mt = FAHOTA._matches(data)[0]
-        ref_g, ref_p, it = [], [], iter(calls)
-        for g, p in zip(data['gt_ids'], data['tracker_ids']):
+        ref, it = [], iter(calls)  # (t, g, p, similarity) of every match HOTA made
+        for t, (g, p, sim) in enumerate(zip(data['gt_ids'], data['tracker_ids'], data['similarity_scores'])):
             if len(g) and len(p):
                 r, c = next(it)
-                ref_g.append(g[r])
-                ref_p.append(p[c])
+                ref.append((np.full(len(r), t), g[r], p[c], sim[r, c]))
         if mt is None:
-            assert not ref_g
+            assert not ref
             continue
-        assert np.array_equal(mt[1], np.concatenate(ref_g)) and np.array_equal(mt[2], np.concatenate(ref_p))
+        for mine, theirs in zip(mt, map(np.concatenate, zip(*ref))):
+            assert np.array_equal(mine, theirs)
 
 
 def test_properties(n=300):

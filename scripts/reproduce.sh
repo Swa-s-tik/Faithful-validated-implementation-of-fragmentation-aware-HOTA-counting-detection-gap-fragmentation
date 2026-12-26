@@ -10,6 +10,7 @@ t0=$(date +%s)
 
 echo '== 1. correctness tests'
 "$PY" tests/test_fahota.py
+"$PY" tests/test_additional.py
 "$PY" tests/test_interpolation.py
 "$PY" tests/mutation_check.py --out
 
