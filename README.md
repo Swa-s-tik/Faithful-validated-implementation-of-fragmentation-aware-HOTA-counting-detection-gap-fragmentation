@@ -54,7 +54,7 @@ this concerns a dataset class that is not used here and can be ignored.
 ## Data
 
 The datasets are not redistributed. Place them under `data/` (or point `FAHOTA_DATA` to another directory;
-`FAHOTA_MOT17_IMG` moves only the MOT17 images). Only the tests in the first two rows of the table under
+`FAHOTA_MOT17_IMG` moves only the MOT17 images). Only the tests in the first three rows of the table under
 [Tests](#tests) and the quick start run without them.
 
 | Input | Download | Licence | Expected path |
@@ -147,7 +147,8 @@ The final clean run for the paper took 2 h 43 min on one CPU core (peak memory a
 re-runs YOLO26 detection on a GPU.
 
 Expected checksums: every result file whose content does not depend on wall time is listed in
-`results/CHECKSUMS.sha256` and must match after a run:
+`results/CHECKSUMS.sha256` and must match after a run (`.gitattributes` keeps the line endings these sums assume on
+every platform, Windows included):
 
 ```bash
 sha256sum -c results/CHECKSUMS.sha256
@@ -163,7 +164,8 @@ depend on the installed fonts.
 **Pre-registration.** `preregistration/PREREG.md` (SHA-256 `6dc7c73feb131819226509f505cceca7bde285f4631534d6175ec6a864799b7c`) was hashed
 before any tracker was run, and `preregistration/PREREG_ADDENDUM_H5.md` (SHA-256
 `4c038323ac667c48054176630d8ea054507f5825c8d96db801a6bb87438a7a4b`) before any dropout run. Both files are unchanged
-since hashing. `preregistration/DEVIATIONS.md` lists every departure from them.
+since hashing. `preregistration/DEVIATIONS.md` lists every departure from them; its last section, added after
+publication, fills gaps that a later review found in that record.
 
 ```bash
 sha256sum preregistration/PREREG.md preregistration/PREREG_ADDENDUM_H5.md
@@ -209,6 +211,7 @@ sha256sum preregistration/PREREG.md preregistration/PREREG_ADDENDUM_H5.md
 | Check | Command | Expected output | Data |
 |---|---|---|---|
 | HOTA Fig. 5 worked examples, detection-gap and spurious-association cases, literal set-based reference, properties, PoseTrack21 cross-check | `.venv/bin/python tests/test_fahota.py` | 7 lines `PASS test_...` | none |
+| combination across sequences and classes, similarities exactly on a threshold, sequences without detections (added after publication) | `.venv/bin/python tests/test_additional.py` | 4 lines `PASS test_...` | none |
 | planted-bug (mutation) check of the vectorised code | `.venv/bin/python tests/mutation_check.py` | last line `matches results/mutation_check.json` | none |
 | closed-form oracle on a dataset's ground truth | `cd src && ../.venv/bin/python oracle.py mot17` | last line `H4 HOLDS mot17` | MOT17 |
 | interpolation equals ByteTrack's own `dti()` | `.venv/bin/python tests/test_interpolation.py` | 2 lines `PASS ...` | MOT17, DanceTrack |

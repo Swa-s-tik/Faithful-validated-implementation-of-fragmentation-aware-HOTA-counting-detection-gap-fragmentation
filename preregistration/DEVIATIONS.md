@@ -35,3 +35,30 @@ analysed with the H1 and H3 procedures in `results/*_added/`, never pooled with 
 **D10. Pixel convention.** DanceTrack ground truth is 0-based and MOT17 is 1-based (`results/pixel_convention.json`).
 The cached YOLO26 DanceTrack boxes had been shifted by +1 px and were corrected. Only the 16 added outputs changed
 (HOTA +0.20 to +0.59 points), and H1 (16/16) and H3 (8/8) hold on them after the fix. No confirmatory number moved.
+
+## Notes added after publication (2026-12-26)
+
+The entries above are unchanged. A review after publication found the following gaps in this record.
+
+**D6, D8 and D9** have no entries of their own. D1 refers to D6 and D9 for the unfinished CPU run of YOLO26, which
+produced no output. D8 is the hashing of `PREREG_ADDENDUM_H5.md`, recorded under Hashes.
+
+**Timestamps.** Only the two hash records carry times. The entries D1 to D10 are not individually timestamped.
+
+**D7.** The floor of 0.056 comes from the +1 correction (smallest two-sided p = 2/10,001, times 280 tests), which is
+itself a departure (Bootstrap details); the pre-registered two-sided p has no +1 and can reach 0. Recomputed from
+`results/analysis/pairs.csv` without the +1, H2 still has no significant reversal against FA-HOTA_PT21, so its
+conclusion is unchanged. Against HOTA, the secondary comparator, one pair would be a significant reversal: DanceTrack
+YOLOX BoT-SORT interpolated against raw, the same pair that the B = 100,000 run flags
+(`results/analysis_B100000/summary.json`). The statement under Bootstrap details that neither choice changes a
+conclusion therefore holds for H1 to H3 but not for this secondary count, which changes from 0 to 1.
+
+**Added outputs.** The H2 procedure was also run on the 16 added outputs (`results/analysis_added/`), not only the H1
+and H3 procedures. It finds 3 significant reversals against FA-HOTA_PT21 (Holm-adjusted p 0.022 to 0.024), each
+pairing a YOLO26 OC-SORT raw output with another output of its group: YOLO26-S OC-SORT raw against SORT interpolated,
+and YOLO26-X OC-SORT raw against ByteTrack interpolated and against SORT interpolated. The same 3 pairs are
+significant reversals against HOTA. These outputs were run after the confirmatory results were known, so the result
+is exploratory.
+
+**E2.** The pre-registration names FM normalised per GT track and per TP. Only the per-track normalisation was
+computed (`FM_per_track` in `src/analyze.py`).
