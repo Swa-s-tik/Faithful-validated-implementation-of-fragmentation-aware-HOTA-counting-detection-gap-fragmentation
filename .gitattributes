@@ -1,0 +1,11 @@
+# Check out text files with LF line endings on every platform, so that the SHA-256 sums in
+# results/CHECKSUMS.sha256 and checksums_inputs.sha256 and the pre-registration hashes also hold on Windows.
+* text=auto eol=lf
+
+# Python's csv module writes CRLF line endings and the CSV results are hashed with them: never convert.
+*.csv -text
+
+*.png binary
+*.pdf binary
+*.npz binary
+*.pt binary
